@@ -1,16 +1,16 @@
 
 movie:
-  title: "Avengers: Doomsday"
-  title_match: ["doomsday"]
+  title: "Dune: Part Three"
+  title_match: ["dune"]
   exclude_match: ["trailer", "coming soon", "teaser"]
-  site_movie_id: "644a3bb9-0dca-4b45-87b4-f86c90936dc5"
+  site_movie_id: ""
 
 watch:
   cinema_id: "shimanto-shambhar"
   cinema_name: "Star Cineplex Shimanto Shambhar, Dhanmondi"
   cinema_match: ["shimanto shambhar", "shimanto-shambhar", "dhanmondi", "ss"]
   dates:
-    - "2026-12-21"
+    - "2026-12-20"
   wildcard_first_available: false
   poll_seconds: 30
   seat_recheck_seconds: 300
@@ -27,7 +27,7 @@ endpoints:
     org_id: "0ab00001-0000-0000-0000-000000000001"
     venue_id: ""
     venue_slug: "shimanto-shambhar"
-  booking_url: "https://starcineplex.com/movies/avengers-doomsday"
+  booking_url: "https://starcineplex.com/movies/dune-part-three"
   showtime_page_url: "https://starcineplex.com/showtimes"
   movies: "REPLACE_FROM_DEVTOOLS"
   showtimes: "REPLACE_FROM_DEVTOOLS"
