@@ -10,8 +10,8 @@
 #   * state.json is carried between runs with actions/cache, so a drop is alerted once, not
 #     once per run.
 #
-# Required repository secrets (Settings -> Secrets and variables -> Actions):
-#   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, NTFY_TOPIC
+# Required repository secret (Settings -> Secrets and variables -> Actions):
+#   NTFY_TOPIC
 #
 # The watcher runs until you stop it (or until watch.watch_until, if set in config.yaml). To stop, disable this workflow
 # (Actions tab -> Star Cineplex Watcher -> "..." -> Disable workflow) once you have your tickets.
@@ -48,12 +48,8 @@ jobs:
 
       - name: Check secrets
         run: |
-          missing=""
-          [ -n "$TELEGRAM_BOT_TOKEN" ] || missing="$missing TELEGRAM_BOT_TOKEN"
-          [ -n "$TELEGRAM_CHAT_ID" ]   || missing="$missing TELEGRAM_CHAT_ID"
-          [ -n "$NTFY_TOPIC" ]         || missing="$missing NTFY_TOPIC"
-          if [ -n "$missing" ]; then
-            echo "::error::Missing repository secrets:$missing"
+          if [ -z "$NTFY_TOPIC" ]; then
+            echo "::error::Missing repository secret: NTFY_TOPIC"
             exit 1
           fi
 
